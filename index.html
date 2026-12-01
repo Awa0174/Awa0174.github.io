@@ -166,6 +166,55 @@
             </details>
           </article>
 
+          <!-- Ayame -->
+          <article class="card card--featured reveal" id="ayame" aria-labelledby="t-ayame">
+            <div class="card__media">
+              <img src="assets/img/ayame-iris-1200.webp"
+                   srcset="assets/img/ayame-iris-640.webp 640w, assets/img/ayame-iris-1200.webp 1200w"
+                   sizes="(min-width: 960px) 640px, calc(100vw - 32px)"
+                   width="1200" height="750" loading="lazy" decoding="async"
+                   alt="Eine leuchtend violette Iris auf schwarzem Grund, umgeben von dünnen Strömen aus Lichtpartikeln.">
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--live">Live-Demo</span><span>Web · 3D-Animation</span></p>
+              <h3 class="card__title" id="t-ayame">Ayame</h3>
+              <p class="card__lead">Eine prozedural modellierte Iris aus Licht, die sich zu einem Song entfaltet. Die Songzeilen kreisen um die Blüte, Partikel reagieren auf den Bass, und man kann sie drehen, zoomen und mit einem Klick einen Lichtimpuls auslösen.</p>
+              <ul class="tags" aria-label="Technologien"><li>TypeScript</li><li>Three.js</li><li>WebGL2</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--primary btn--sm" href="https://awa0174.github.io/ayame/">Live-Demo öffnen<span class="arrow" aria-hidden="true">↗</span></a>
+                <button class="card__open" type="button" data-open="ayame">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Eigenes Projekt – Blütenform, Shader, Partikel, Kamerafahrt und Abstimmung auf den Song.</p>
+                <div class="detail__links">
+                  <a class="btn btn--primary btn--sm" href="https://awa0174.github.io/ayame/">Live-Demo öffnen<span class="arrow" aria-hidden="true">↗</span></a>
+                  <a class="btn btn--ghost btn--sm" href="https://github.com/Awa0174/ayame"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+                </div>
+                <p class="detail__note">Mit Ton am schönsten. Startet der Song nicht von selbst, genügt ein Klick oder Tipp auf die Seite.</p>
+                <h4>Was es kann</h4>
+                <ul class="ticks">
+                  <li><strong>Entfaltung:</strong> drei aufrechte und drei herabfallende Blütenblätter öffnen sich in rund vier Sekunden, danach treten Adern und Lichtkörner hervor</li>
+                  <li><strong>Zum Song:</strong> die Zeilen ziehen auf einer Bahn um die Blüte, beim ersten Refrain rückt die Kamera näher, und Partikel springen bei jedem Bassschlag</li>
+                  <li><strong>Zum Anfassen:</strong> ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen, Klick oder Tipp für einen Lichtimpuls – auch per Tastatur</li>
+                </ul>
+                <h4>Eine technische Entscheidung</h4>
+                <dl class="decision">
+                  <div><dt>Problem</dt><dd>Die Blume sollte organisch wirken, aber ohne fertige 3D-Modelle oder Bilddateien auskommen.</dd></div>
+                  <div><dt>Ansatz</dt><dd>Jedes Blütenblatt entsteht aus einer Formel, die Seidenadern zeichnet der Shader direkt beim Rendern.</dd></div>
+                  <div><dt>Nachteil</dt><dd>Form ändern heißt Zahlen ändern statt malen – wie ein Blatt am Ende aussieht, zeigt erst der Browser.</dd></div>
+                  <div><dt>Ergebnis</dt><dd>Alles läuft aus einer einzigen HTML-Datei, auch offline per Doppelklick, und die Blüte lässt sich später zu einem Strauß vervielfachen.</dd></div>
+                </dl>
+                <h4>Als Nächstes</h4>
+                <p>Aus der einzelnen Iris einen ganzen Strauß machen.</p>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>TypeScript</li><li>Three.js</li><li>WebGL2</li><li>GLSL</li><li>Web Audio</li><li>Vite</li></ul>
+              </div>
+            </details>
+          </article>
+
           <!-- MedLab Studio -->
           <article class="card reveal" id="medlab-studio" aria-labelledby="t-medlab">
             <div class="card__media">
@@ -413,7 +462,7 @@
               <dl class="stack__list">
                 <div><dt>TypeScript &amp; React</dt><dd>Particle Playground, MedLab Studio, Jarvis</dd></div>
                 <div><dt>Lua</dt><dd>Jack’s Last Show, TimeTales</dd></div>
-                <div><dt>WebGL2 &amp; GLSL</dt><dd>Grafik und Simulation in Particle Playground</dd></div>
+                <div><dt>WebGL2 &amp; GLSL</dt><dd>Particle Playground und die Iris in Ayame</dd></div>
                 <div><dt>Python &amp; FastAPI</dt><dd>Backend von MedLab Studio</dd></div>
                 <div><dt>Node.js</dt><dd>Bridge von Jarvis</dd></div>
                 <div><dt>Vitest, pytest, Playwright</dt><dd>Tests in Particle Playground und MedLab Studio</dd></div>
