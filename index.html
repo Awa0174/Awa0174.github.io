@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Awa (Awa0174) – Webentwicklung, Softwareprojekte und Modding</title>
-  <meta name="description" content="Portfolio von Awa (Awa0174): interaktive Anwendungen im Browser, eine eigene Partikel-Engine mit Live-Demo, eine Lernplattform für Medizintechnik und Spielmodi in Lua für nanos world und Garry’s Mod – darunter der Sieger des nanos world Halloween Game Jam 2026.">
+  <meta name="description" content="Portfolio von Awa (Awa0174): interaktive Anwendungen im Browser, eine eigene Partikel-Engine mit Live-Demo, ein Aim-Trainer in Rust, eine lokale Sprachassistentin und Spielmodi in Lua für nanos world und Garry’s Mod – darunter der Sieger des nanos world Halloween Game Jam 2026.">
   <meta name="theme-color" content="#f6fbec">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://awa0174.github.io/">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Awa">
   <meta property="og:title" content="Awa (Awa0174) – Webentwicklung, Softwareprojekte und Modding">
-  <meta property="og:description" content="Eine Partikel-Engine mit Live-Demo, eine Lernplattform für Medizintechnik, ein Sprachassistent und Spielmodi in Lua.">
+  <meta property="og:description" content="Eine Partikel-Engine mit Live-Demo, ein Aim-Trainer in Rust, eine lokale Sprachassistentin, eine Lernplattform für Medizintechnik und Spielmodi in Lua.">
   <meta property="og:url" content="https://awa0174.github.io/">
   <meta property="og:image" content="https://awa0174.github.io/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
     "url": "https://awa0174.github.io/",
     "image": "https://awa0174.github.io/assets/img/awa-480.webp",
     "sameAs": ["https://github.com/Awa0174", "https://steamcommunity.com/id/-Awa/"],
-    "knowsAbout": ["Webentwicklung", "TypeScript", "WebGL", "Lua", "Simulation"]
+    "knowsAbout": ["Webentwicklung", "TypeScript", "WebGL", "Rust", "Python", "Lua", "Simulation"]
   }
   </script>
 
@@ -215,6 +215,103 @@
             </details>
           </article>
 
+          <!-- YOSAMU -->
+          <article class="card card--featured reveal" id="yosamu" aria-labelledby="t-yosamu">
+            <div class="card__media">
+              <img src="assets/img/yosamu-arena-1200.webp"
+                   srcset="assets/img/yosamu-arena-640.webp 640w, assets/img/yosamu-arena-1200.webp 1200w"
+                   sizes="(min-width: 960px) 640px, calc(100vw - 32px)"
+                   width="1200" height="750" loading="lazy" decoding="async"
+                   alt="Trainingsarena von YOSAMU: ein langer Hangar mit roten Lichtsäulen und schwebenden Lichtringen, in der Mitte ein Fadenkreuz und eine rote Zielkugel.">
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--gmod">Privat</span><span>Desktop-App · v1.2</span></p>
+              <h3 class="card__title" id="t-yosamu">YOSAMU</h3>
+              <p class="card__lead">Ein Aim-Trainer für taktische Shooter mit einem Coach, der komplett offline läuft: ein Skill-Radar aus acht standardisierten Tests, ein 30-Tage-Plan und eine Fehleranalyse, die den verfehlten Moment in Zeitlupe zeigt.</p>
+              <ul class="tags" aria-label="Technologien"><li>Rust</li><li>Bevy</li><li>SQLite</li></ul>
+              <div class="card__actions">
+                <button class="card__open" type="button" data-open="yosamu">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Eigenes Projekt – Arenen, Übungen, Auswertung, Coach und Oberfläche.</p>
+                <p class="detail__note">Das Repository ist privat. Fragen zum Code beantworte ich gern auf Discord.</p>
+                <h4>Was es kann</h4>
+                <ul class="ticks">
+                  <li><strong>Einstufung und Skill-Profil:</strong> acht Messungen wie Flicks, Tracking, Reaktionszeit und Zielwechsel, als Radar für heute, vor 7 und vor 30 Tagen</li>
+                  <li><strong>30-Tage-Plan:</strong> Tests an Tag 1, 8, 15, 22 und 30, dazwischen Übungen für die schwächste messbare Stelle</li>
+                  <li><strong>Fehleranalyse:</strong> bis zu drei typische Szenen pro Runde, die als Replay in Vierteltempo kurz vor dem Schuss starten</li>
+                  <li><strong>Vier Arenen:</strong> Hangar, Innenhof, Korridor und Dock 07 mit Trainingsfiguren für Peeks und Duelle</li>
+                </ul>
+                <h4>Eine technische Entscheidung</h4>
+                <dl class="decision">
+                  <div><dt>Problem</dt><dd>Ein Fortschritt soll echt sein und nicht nur von einer neuen Maus oder Sensitivity kommen.</dd></div>
+                  <div><dt>Ansatz</dt><dd>Das Radar vergleicht nur Tests mit gleicher DPI, Sensitivity und Kalibrierung, auf festem Level und mit festen Startwerten.</dd></div>
+                  <div><dt>Nachteil</dt><dd>Nach einem Mauswechsel bleiben Achsen leer, bis neue vergleichbare Tests da sind.</dd></div>
+                  <div><dt>Ergebnis</dt><dd>Ein Vorher-Nachher-Vergleich zeigt dieselbe Messgröße unter denselben Bedingungen.</dd></div>
+                </dl>
+                <h4>Als Nächstes</h4>
+                <p>Version 2.0: eine kurze tägliche Routine, nach der man einen wiederkehrenden Fehler benennen und beim nächsten Test prüfen kann, ob die Korrektur hilft.</p>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Rust</li><li>Bevy</li><li>SQLite</li><li>rodio</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Argos -->
+          <article class="card card--featured reveal" id="argos" aria-labelledby="t-argos">
+            <div class="card__media card__media--example">
+              <div class="example">
+                <p class="example__kicker">Was funktioniert <code>argos</code></p>
+                <p class="example__title">Jede Order wird geprüft</p>
+                <ol class="example__steps">
+                  <li><span>Backtest</span>Strategie auf historischen Kursen</li>
+                  <li><span>Prüfung</span>Walk-Forward, Monte Carlo, Zufallstest</li>
+                  <li><span>Risiko</span>10 Schutzregeln vor jeder Order</li>
+                  <li><span>Demo</span>Paper-Trading auf MT5-Demokonto</li>
+                </ol>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--wip">Lernprojekt</span><span>Trading-KI · nur Demokonto · 61 Tests</span></p>
+              <h3 class="card__title" id="t-argos">Argos</h3>
+              <p class="card__lead">Meine Trading-KI Schritt für Schritt: ein erster Backtest, eine Risikoschicht, die jede Order prüft, eine Validierung, die zu beweisen versucht, dass eine Strategie nur Glück war, und Paper-Trading auf einem MetaTrader-5-Demokonto.</p>
+              <ul class="tags" aria-label="Technologien"><li>Python</li><li>pandas</li><li>MetaTrader 5</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--ghost btn--sm" href="https://github.com/Awa0174/argos"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+                <button class="card__open" type="button" data-open="argos">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Eigenes Lernprojekt – Datenanbindung, Strategien, Risikoschicht, Validierung und Tests.</p>
+                <div class="detail__links">
+                  <a class="btn btn--ghost btn--sm" href="https://github.com/Awa0174/argos"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+                </div>
+                <p class="detail__note">Keine Anlageberatung. Echtgeldkonten lehnt Argos absichtlich ab.</p>
+                <h4>Was funktioniert</h4>
+                <ul class="ticks">
+                  <li><strong>Risikoschicht:</strong> 10 Schutzregeln, etwa 1 % Risiko pro Trade, Tagesverlust-Sperre, Drawdown-Grenze, News-Pause und Not-Aus</li>
+                  <li><strong>Validierung, die Glück erkennt:</strong> Walk-Forward, Monte Carlo, Deflated Sharpe und ein Zufallstest. Auf Zufallskursen fällt die Strategie in 6 von 7 Prüfungen durch, so wie es sein soll</li>
+                  <li><strong>61 Tests:</strong> laufen offline mit einem nachgebauten MetaTrader 5, der beweist, dass ein Echtgeldkonto abgelehnt wird</li>
+                </ul>
+                <h4>Was nicht geklappt hat</h4>
+                <ul class="ticks">
+                  <li><strong>Orderflow:</strong> braucht kostenpflichtige Tickdaten, deshalb vorerst gestrichen</li>
+                  <li><strong>Echter VWAP:</strong> braucht Minutendaten, ein 20-Tage-VWAP aus Tageskerzen ersetzt ihn</li>
+                  <li><strong>Spread-Sperre im Backtest:</strong> Tagesdaten haben keine echten Spreads, die Regel greift dort nie</li>
+                </ul>
+                <h4>Als Nächstes</h4>
+                <p>Die Gold-Signale durch die Risikoschicht aufs Demokonto bringen und den ersten Lauf auf einem echten MT5-Terminal starten, zuerst als Trockenlauf.</p>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>MetaTrader 5</li><li>unittest</li></ul>
+              </div>
+            </details>
+          </article>
+
           <!-- MedLab Studio -->
           <article class="card reveal" id="medlab-studio" aria-labelledby="t-medlab">
             <div class="card__media">
@@ -259,6 +356,95 @@
                 <p>Ein Labor für Sensordaten von Wearables und eines für Arzneimittelspiegel im Körper.</p>
                 <h4>Technologien</h4>
                 <ul class="tags"><li>TypeScript</li><li>React</li><li>Tailwind CSS</li><li>ECharts</li><li>Python</li><li>FastAPI</li><li>NumPy/SciPy</li><li>SQLite</li><li>pytest</li><li>Playwright</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Valorant-Coach -->
+          <article class="card reveal" id="valorant-coach" aria-labelledby="t-valorant">
+            <div class="card__media card__media--example">
+              <div class="example">
+                <p class="example__kicker">So läuft es <code>coach</code></p>
+                <p class="example__title">Vom Replay zum Bericht</p>
+                <ol class="example__steps">
+                  <li><span>Aufnahme</span>OBS nimmt das Replay auf</li>
+                  <li><span>Lesen</span>Kill- und Tod-Marker auf der Zeitleiste</li>
+                  <li><span>Schnitt</span>Ein Clip pro Moment mit FFmpeg</li>
+                  <li><span>Bericht</span>Szenen und Kommentare im Browser</li>
+                </ol>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--wip">In Entwicklung</span><span>Desktop-Tool · erste Version</span></p>
+              <h3 class="card__title" id="t-valorant">Valorant-Coach</h3>
+              <p class="card__lead">Nimmt ein VALORANT-Replay über OBS auf, findet meine Kills und Tode an den Markern der Replay-Zeitleiste und schneidet zu jedem Moment einen Clip, mit einem KI-Kommentar pro Szene. Im Spiel klickt das Programm nie.</p>
+              <ul class="tags" aria-label="Technologien"><li>Python</li><li>OpenCV</li><li>OBS</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--ghost btn--sm" href="https://github.com/Awa0174/Valorant-Ai-Coach"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+                <button class="card__open" type="button" data-open="valorant-coach">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Eigenes Projekt – Aufnahme, Bilderkennung, Schnitt, Bericht und Einrichtung per Doppelklick.</p>
+                <div class="detail__links">
+                  <a class="btn btn--ghost btn--sm" href="https://github.com/Awa0174/Valorant-Ai-Coach"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+                </div>
+                <h4>Eine technische Entscheidung</h4>
+                <dl class="decision">
+                  <div><dt>Problem</dt><dd>Das Programm soll wissen, wann ich gestorben bin, ohne ins Spiel einzugreifen.</dd></div>
+                  <div><dt>Ansatz</dt><dd>Es liest die Zeitleiste des Replays: grüne Dreiecke oben sind Kills, rote unten Tode. Läuft der Abspielkopf darüber, merkt es sich die Stelle der Aufnahme.</dd></div>
+                  <div><dt>Nachteil</dt><dd>Die Zeitpunkte sind nur auf etwa zwei Sekunden genau, und die Zeitleiste muss während der Aufnahme eingeblendet bleiben.</dd></div>
+                  <div><dt>Ergebnis</dt><dd>Keine Spieldaten, kein Eingriff ins Spiel. Die Clips sind etwas länger geschnitten, damit nichts fehlt.</dd></div>
+                </dl>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Python</li><li>OpenCV</li><li>OBS WebSocket</li><li>FFmpeg</li><li>Tkinter</li><li>Claude API</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Kira -->
+          <article class="card reveal" id="kira" aria-labelledby="t-kira">
+            <div class="card__media">
+              <img src="assets/img/kira-chat-1200.webp"
+                   srcset="assets/img/kira-chat-640.webp 640w, assets/img/kira-chat-1200.webp 1200w"
+                   sizes="(min-width: 960px) 560px, calc(100vw - 32px)"
+                   width="1200" height="750" loading="lazy" decoding="async"
+                   alt="Kiras Fenster: dunkle Oberfläche mit einem kurzen Gespräch, darunter eine leuchtende Lichtlinie und ein Eingabefeld mit Mikrofon-Knopf.">
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--gmod">Privat</span><span>Sprachassistentin · Windows</span></p>
+              <h3 class="card__title" id="t-kira">Kira</h3>
+              <p class="card__lead">Meine deutsche Sprachassistentin, die komplett auf meinem PC läuft: ein lokales Sprachmodell, lokale Spracherkennung und eine eigene Stimme. Auf „Kira“ hört sie zu, antwortet und öffnet Programme und Spiele. Die Nachfolgerin meines Jarvis-Forks.</p>
+              <ul class="tags" aria-label="Technologien"><li>Rust</li><li>Tauri</li><li>Ollama</li></ul>
+              <div class="card__actions">
+                <button class="card__open" type="button" data-open="kira">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Eigenes Projekt – App, Gesprächsführung, Stimme, Spracherkennung und Gedächtnis.</p>
+                <p class="detail__note">Das Repository ist privat. Fragen zum Code beantworte ich gern auf Discord.</p>
+                <h4>Was sie kann</h4>
+                <ul class="ticks">
+                  <li>Hört auf ihren Namen, per Knopf oder mit Strg+Leertaste</li>
+                  <li>Schreibt und spricht, Satzende erkennt sie selbst</li>
+                  <li>Öffnet Programme und Spiele aus dem Startmenü</li>
+                  <li>Merkt sich Dinge in einer SQLite-Datenbank und legt sie auf Wunsch als Textdateien für Obsidian ab</li>
+                </ul>
+                <h4>Eine technische Entscheidung</h4>
+                <dl class="decision">
+                  <div><dt>Problem</dt><dd>Kira läuft dauernd im Hintergrund, und der Arbeitsspeicher ist knapp.</dd></div>
+                  <div><dt>Ansatz</dt><dd>Rust mit Tauri statt Electron, die Oberfläche in reinem HTML, CSS und JavaScript ohne Build.</dd></div>
+                  <div><dt>Nachteil</dt><dd>Mehr eigener Code für Dinge, die es in Electron fertig gibt.</dd></div>
+                  <div><dt>Ergebnis</dt><dd>Fenster und Programm brauchen zusammen rund 170 MB.</dd></div>
+                </dl>
+                <h4>Als Nächstes</h4>
+                <p>Programme schließen, Kalender und Wetter.</p>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Rust</li><li>Tauri 2</li><li>Ollama</li><li>whisper.cpp</li><li>SQLite</li><li>HTML/CSS/JS</li></ul>
               </div>
             </details>
           </article>
@@ -315,16 +501,135 @@
               </div>
             </details>
           </article>
+
+          <!-- Website für einen Fischfeinkost-Händler -->
+          <article class="card reveal" id="fischfeinkost" aria-labelledby="t-fisch">
+            <div class="card__media">
+              <img src="assets/img/fisch-preise-1200.webp"
+                   srcset="assets/img/fisch-preise-640.webp 640w, assets/img/fisch-preise-1200.webp 1200w"
+                   sizes="(min-width: 960px) 560px, calc(100vw - 32px)"
+                   width="1200" height="750" loading="lazy" decoding="async"
+                   alt="Verwaltung der Website: Tabelle mit Produkten wie Lachsfilet und Kabeljaufilet, daneben Preisfelder und Haken für die Verfügbarkeit, unten der Knopf „Heutige Preise veröffentlichen“.">
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--gmod">Privat</span><span>Website · lokaler Prototyp</span></p>
+              <h3 class="card__title" id="t-fisch">Website für einen Fischfeinkost-Händler</h3>
+              <p class="card__lead">Eine Website für einen Händler, der auf Wochenmärkten verkauft: Markttermine mit Absagen, das Sortiment und Tagespreise, die der Inhaber für alle Stände auf einmal veröffentlicht. Dahinter eine echte MySQL-Datenbank mit Rollen.</p>
+              <ul class="tags" aria-label="Technologien"><li>Next.js</li><li>TypeScript</li><li>MySQL</li></ul>
+              <div class="card__actions">
+                <button class="card__open" type="button" data-open="fischfeinkost">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Website, Datenbankmodell, Verwaltung und Rollen.</p>
+                <p class="detail__note">Lokaler Prototyp mit Beispieldaten, noch nicht veröffentlicht. Das Repository ist privat.</p>
+                <h4>Was schon funktioniert</h4>
+                <ul class="ticks">
+                  <li>Startseite, Märkte, Sortiment, Über uns und Kontakt</li>
+                  <li>Einheitliche Tagespreise für alle Märkte, als Entwurf speichern und gemeinsam veröffentlichen</li>
+                  <li>Märkte mit Wochenterminen, Absagen, Zeitänderungen und Einzelterminen</li>
+                  <li>Bilder und Videos mit Freigabe, Bilder werden automatisch verkleinert und als WebP gespeichert</li>
+                  <li>Rollen: Die Verwaltung pflegt alles, der Inhaber sieht nur Preise und Verfügbarkeit</li>
+                </ul>
+                <h4>Eine technische Entscheidung</h4>
+                <dl class="decision">
+                  <div><dt>Problem</dt><dd>Kunden dürfen nie einen Preis von gestern für den heutigen halten.</dd></div>
+                  <div><dt>Ansatz</dt><dd>Sichtbar sind nur veröffentlichte Preise des aktuellen Tages in deutscher Zeit. Alte Preise bekommt der Inhaber nur als Vorlage zum Bearbeiten.</dd></div>
+                  <div><dt>Nachteil</dt><dd>Jeden Markttag muss der Inhaber einmal auf „Veröffentlichen“ drücken.</dd></div>
+                  <div><dt>Ergebnis</dt><dd>Mit dem Tageswechsel verschwinden alte Preise von selbst.</dd></div>
+                </dl>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>React</li><li>MySQL 8.4</li><li>Better Auth</li><li>Tailwind CSS</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Kronosis -->
+          <article class="card reveal" id="kronosis" aria-labelledby="t-kronosis">
+            <div class="card__media card__media--example">
+              <div class="example">
+                <p class="example__kicker">Beispiel: ein Trade <code>kronosis run</code></p>
+                <p class="example__title">Jedes Signal wird geprüft</p>
+                <ol class="example__steps">
+                  <li><span>Signal</span>Regelbasiertes Setup für Gold</li>
+                  <li><span>Prüfung</span>Validiert auf zurückgehaltenen Daten</li>
+                  <li><span>Risiko</span>Positionsgröße, News-Pause, Not-Aus</li>
+                  <li><span>Demo</span>Gestaffelte Limit-Orders auf MT5-Demo</li>
+                </ol>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--gmod">Privat</span><span>Trading-KI · nur Demokonto</span></p>
+              <h3 class="card__title" id="t-kronosis">Kronosis</h3>
+              <p class="card__lead">Eine Lern- und Forschungsplattform für regelbasierten Goldhandel. Jedes Signal durchläuft Validierung und eine Risikoschicht, bevor eine Order ein MetaTrader-5-Demokonto erreicht. Echtgeldkonten lehnt die Plattform ab.</p>
+              <ul class="tags" aria-label="Technologien"><li>Python</li><li>FastAPI</li><li>React</li></ul>
+              <div class="card__actions">
+                <button class="card__open" type="button" data-open="kronosis">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Eigenes Projekt – Backend, Oberfläche, Strategien und Risikoschicht.</p>
+                <p class="detail__note">Das Repository ist privat. Fragen zum Code beantworte ich gern auf Discord.</p>
+                <h4>Verhältnis zu Argos</h4>
+                <p>Argos ist das offene Lernprojekt, in dem ich Schritt für Schritt ausprobiere. Kronosis ist die Plattform mit Oberfläche, in die das Gelernte einfließt.</p>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li><li>MetaTrader 5</li></ul>
+              </div>
+            </details>
+          </article>
         </div>
 
         <!-- ============ Modding ============ -->
         <header class="section__head section__head--sub" id="modding">
           <p class="eyebrow">02 · Modding</p>
           <h2>Spielmodi und Server-Addons</h2>
-          <p class="section__intro">In nanos world und Garry’s Mod baue ich eigene Spielmodi und Addons in Lua.</p>
+          <p class="section__intro">In nanos world und Garry’s Mod baue ich eigene Spielmodi und Addons in Lua, dazu Werkzeuge, die Animationen aus Blender auf den Server bringen.</p>
         </header>
 
         <div class="cards cards--modding">
+          <!-- Ward Zero -->
+          <article class="card card--featured reveal" id="ward-zero" aria-labelledby="t-wardzero">
+            <div class="card__media card__media--example">
+              <div class="example">
+                <p class="example__kicker">Im Projekt <code>ward-zero</code></p>
+                <p class="example__title">Woran ich baue</p>
+                <ol class="example__steps">
+                  <li><span>Server</span>Lua-Pakete für Charaktere und Waffen</li>
+                  <li><span>Karte</span>Generator für den Stadtteil Kurogane</li>
+                  <li><span>Kampf</span>Quinque-Waffen und Kagune-Prototypen</li>
+                  <li><span>Pipeline</span>Blender → Unreal → nanos world</li>
+                </ol>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--gmod">Privat</span><span>nanos world · früher Prototyp</span></p>
+              <h3 class="card__title" id="t-wardzero">Ward Zero</h3>
+              <p class="card__lead">Ein Open-World-RPG und Rollenspielserver, inspiriert von Tokyo Ghoul. Ich baue den Servercode, einen Generator für den Stadtteil Kurogane, Kampfprototypen und die ganze Charakter-Pipeline.</p>
+              <ul class="tags" aria-label="Technologien"><li>Lua</li><li>nanos world</li><li>Unreal Engine</li><li>Blender</li></ul>
+              <div class="card__actions">
+                <button class="card__open" type="button" data-open="ward-zero">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Servercode, Kartengenerator, Kampfprototypen und Asset-Pipeline.</p>
+                <p class="detail__note">Das Repository ist privat. Fragen zum Code beantworte ich gern auf Discord.</p>
+                <h4>Dazu gehören</h4>
+                <ul class="ticks">
+                  <li><strong>Beyond Frame Control:</strong> die Discord-Zentrale für Rechte, Moderation und Serversteuerung</li>
+                  <li><strong>Jutsu Animation Pipeline:</strong> bringt Animationen aus Blender über Unreal auf den Server</li>
+                </ul>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Lua</li><li>nanos world</li><li>Unreal Engine</li><li>Blender</li></ul>
+              </div>
+            </details>
+          </article>
+
           <!-- Jack's Last Show -->
           <article class="card reveal" id="jacks-last-show" aria-labelledby="t-jack">
             <div class="card__media">
@@ -413,6 +718,74 @@
               </div>
             </details>
           </article>
+
+          <!-- Jutsu Animation Pipeline -->
+          <article class="card reveal" id="jutsu-pipeline" aria-labelledby="t-jutsu">
+            <div class="card__media card__media--example">
+              <div class="example">
+                <p class="example__kicker">Beispiel: meine Pipeline <code>katon_test</code></p>
+                <p class="example__title">Von Blender auf den Server</p>
+                <ol class="example__steps">
+                  <li><span>Pose</span>Fingerzeichen mit meinem Add-on</li>
+                  <li><span>Export</span>FBX direkt aus Blender</li>
+                  <li><span>Import</span>Animation Montage in Unreal</li>
+                  <li><span>Spielen</span>Testpaket auf dem Gameserver</li>
+                </ol>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--gmod">Privat</span><span>Blender-Add-on · v1.3</span></p>
+              <h3 class="card__title" id="t-jutsu">Jutsu Animation Pipeline</h3>
+              <p class="card__lead">Ein Blender-Add-on, um Fingerzeichen und Waffengriffe zu posieren, plus Skripte, die eine Animation aus Blender über Unreal bis auf einen laufenden nanos-world-Server bringen. Erster Test: ein Feuer-Jutsu.</p>
+              <ul class="tags" aria-label="Technologien"><li>Python</li><li>Blender</li><li>Unreal Engine</li></ul>
+              <div class="card__actions">
+                <button class="card__open" type="button" data-open="jutsu-pipeline">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Add-on, Export- und Importskripte und das Testpaket für den Server.</p>
+                <p class="detail__note">Das Repository ist privat. Fragen zum Code beantworte ich gern auf Discord.</p>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Python</li><li>Blender</li><li>Unreal Engine</li><li>Lua</li><li>nanos world</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Beyond Frame Control -->
+          <article class="card reveal" id="beyond-frame-control" aria-labelledby="t-bfc">
+            <div class="card__media card__media--example">
+              <div class="example">
+                <p class="example__kicker">So hängt es zusammen <code>bfc</code></p>
+                <p class="example__title">Vom Gameserver nach Discord</p>
+                <ol class="example__steps">
+                  <li><span>Server</span>Lua-Brücke auf nanos world</li>
+                  <li><span>API</span>Passwortgeschütztes HTTP</li>
+                  <li><span>Kern</span>Rechte, Protokoll, Spielstatus</li>
+                  <li><span>Discord</span>Ein Modul pro Funktion</li>
+                </ol>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta"><span class="status status--gmod">Privat</span><span>Discord-Bot · v0.1</span></p>
+              <h3 class="card__title" id="t-bfc">Beyond Frame Control</h3>
+              <p class="card__lead">Die Steuerzentrale für Ward Zero: ein Discord-Bot in Python mit einer Lua-Brücke, damit das Team Rechte, Moderation und den Gameserver direkt aus Discord verwaltet, mit einem Protokoll für jede Aktion.</p>
+              <ul class="tags" aria-label="Technologien"><li>Python</li><li>Lua</li><li>Discord</li><li>SQLite</li></ul>
+              <div class="card__actions">
+                <button class="card__open" type="button" data-open="beyond-frame-control">Details <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <details class="card__details">
+              <summary>Details, Technik und nächste Schritte</summary>
+              <div class="detail" data-detail>
+                <p class="detail__role"><strong>Mein Beitrag:</strong> Bot, Lua-Brücke und Rechteverwaltung.</p>
+                <p class="detail__note">Das Repository ist privat. Fragen zum Code beantworte ich gern auf Discord.</p>
+                <h4>Technologien</h4>
+                <ul class="tags"><li>Python</li><li>discord.py</li><li>Lua</li><li>SQLite</li></ul>
+              </div>
+            </details>
+          </article>
         </div>
 
         <div class="playwith reveal">
@@ -451,19 +824,22 @@
             <aside class="now reveal" aria-labelledby="now-title">
               <p class="now__label"><span class="pulse" aria-hidden="true"></span><span id="now-title">Aktuell</span></p>
               <ul class="now__list">
+                <li><span>Gerade</span> YOSAMU, ein Aim-Trainer mit Offline-Coach, und Kira, eine Sprachassistentin, die nur auf meinem PC läuft.</li>
                 <li><span>Zuletzt</span> Mit Jack’s Last Show den 1. Platz beim nanos world Halloween Game Jam 2026 geholt.</li>
-                <li><span>Als Nächstes</span> Neue Labore für MedLab Studio: Wearable-Sensordaten und Arzneimittelspiegel.</li>
+                <li><span>Als Nächstes</span> YOSAMU 2.0 mit täglicher Routine und neue Labore für MedLab Studio.</li>
               </ul>
-              <p class="now__date">Stand: <time datetime="2026-11">November 2026</time></p>
+              <p class="now__date">Stand: <time datetime="2026-12">Dezember 2026</time></p>
             </aside>
 
             <div class="stack reveal" aria-labelledby="stack-title">
               <h3 class="about__sub" id="stack-title">Womit ich arbeite</h3>
               <dl class="stack__list">
+                <div><dt>Rust</dt><dd>YOSAMU mit Bevy, Kira mit Tauri</dd></div>
                 <div><dt>TypeScript &amp; React</dt><dd>Particle Playground, MedLab Studio, Jarvis</dd></div>
-                <div><dt>Lua</dt><dd>Jack’s Last Show, TimeTales</dd></div>
+                <div><dt>Lua</dt><dd>Jack’s Last Show, TimeTales, Ward Zero</dd></div>
                 <div><dt>WebGL2 &amp; GLSL</dt><dd>Particle Playground und die Iris in Ayame</dd></div>
-                <div><dt>Python &amp; FastAPI</dt><dd>Backend von MedLab Studio</dd></div>
+                <div><dt>Python</dt><dd>Argos, Kronosis, Valorant-Coach, Backend von MedLab Studio</dd></div>
+                <div><dt>Next.js &amp; MySQL</dt><dd>Website für einen Fischfeinkost-Händler</dd></div>
                 <div><dt>Node.js</dt><dd>Bridge von Jarvis</dd></div>
                 <div><dt>Vitest, pytest, Playwright</dt><dd>Tests in Particle Playground und MedLab Studio</dd></div>
                 <div><dt>HTML &amp; CSS</dt><dd>diese Website, ohne Framework</dd></div>
